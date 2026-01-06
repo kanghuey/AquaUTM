@@ -4,7 +4,7 @@ require('dotenv').config();
 const express = require("express");
 const path = require("path");
 const session = require("express-session");
-const RedisStore = require('connect-redis')(session);
+const RedisStore = require('connect-redis').default;
 const redis = require('redis');
 const { sendMail } = require("./utils/mailer");
 console.log("Mailer loaded successfully");
