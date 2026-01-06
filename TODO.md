@@ -7,3 +7,10 @@
 - [x] Remove chatbot section from member-dashboard.html main content
 - [x] Add floating chatbot widget to member-dashboard.html
 - [x] Test floating widget integration in both dashboards
+
+# TODO: Switch to SendGrid for all email sending
+
+## Tasks
+- [x] Remove unused auth.js file (used nodemailer)
+- [x] Remove nodemailer from package.json
+- [x] Run npm install to update package-lock.json
