@@ -4,11 +4,16 @@ require('dotenv').config();
 const express = require("express");
 const path = require("path");
 const session = require("express-session");
+const RedisStore = require('connect-redis')(session);
+const redis = require('redis');
 const { sendMail } = require("./utils/mailer");
 console.log("Mailer loaded successfully");
 
 
 const db = require("./db");
+
+const redisClient = redis.createClient({ url: process.env.REDIS_URL });
+redisClient.connect().catch(console.error);
 
 const app = express();
 
@@ -19,7 +24,8 @@ app.use(session({
   secret: process.env.SESSION_SECRET || 'your-secret-key',
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false } // Set to true if using HTTPS
+  store: new RedisStore({ client: redisClient }),
+  cookie: { secure: process.env.NODE_ENV === 'production' } // Set to true if using HTTPS
 }));
 app.use(express.static(path.join(__dirname, "")));
 
@@ -305,7 +311,7 @@ app.post('/api/admin/create-athlete', isAuthenticated, async (req, res) => {
     }
 
     // Hash password
-    const bcrypt = require('bcrypt');
+    const bcrypt = require('bcryptjs');
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // Insert new athlete
