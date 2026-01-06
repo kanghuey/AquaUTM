@@ -12,8 +12,16 @@ console.log("Mailer loaded successfully");
 
 const db = require("./db");
 
-const redisClient = redis.createClient({ url: process.env.REDIS_URL });
-redisClient.connect().catch(console.error);
+let sessionStore;
+if (process.env.REDIS_URL) {
+  const redisClient = redis.createClient({ url: process.env.REDIS_URL });
+  redisClient.connect().catch(console.error);
+  sessionStore = new RedisStore({ client: redisClient });
+} else {
+  // Fallback to MemoryStore for local development
+  console.log('⚠️  Using MemoryStore for sessions (not recommended for production)');
+  sessionStore = null; // Will use default MemoryStore
+}
 
 const app = express();
 
@@ -24,7 +32,7 @@ app.use(session({
   secret: process.env.SESSION_SECRET || 'your-secret-key',
   resave: false,
   saveUninitialized: false,
-  store: new RedisStore({ client: redisClient }),
+  store: sessionStore,
   cookie: { secure: process.env.NODE_ENV === 'production' } // Set to true if using HTTPS
 }));
 app.use(express.static(path.join(__dirname, "")));
