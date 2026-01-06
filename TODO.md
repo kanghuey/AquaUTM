@@ -14,3 +14,4 @@
 - [x] Remove unused auth.js file (used nodemailer)
 - [x] Remove nodemailer from package.json
 - [x] Run npm install to update package-lock.json
+- [x] Add GET route for /reset-password to serve the reset form

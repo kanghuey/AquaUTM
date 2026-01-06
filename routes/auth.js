@@ -197,6 +197,10 @@ router.post("/forgot-password", async (req, res) => {
 });
 
 // Reset password route
+router.get("/reset-password", (req, res) => {
+  res.sendFile(path.join(__dirname, "..", "public", "views", "guest", "reset-password", "reset-password.html"));
+});
+
 router.post("/reset-password", async (req, res) => {
   const { token, password, confirmPassword } = req.body;
 
