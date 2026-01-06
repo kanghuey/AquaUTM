@@ -1,22 +1,11 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
-const nodemailer = require("nodemailer");
 const path = require("path");
 const db = require("../db");
+const { sendMail } = require("../utils/mailer");
 
 const router = express.Router();
-
-// Nodemailer transporter
-const transporter = nodemailer.createTransport({
-  host: process.env.EMAIL_HOST || 'smtp.gmail.com',
-  port: process.env.EMAIL_PORT || 587,
-  secure: false,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
-  }
-});
 
 // Signup route
 
@@ -89,14 +78,7 @@ router.post("/login", async (req, res) => {
         [user.id, email, code, expiresAt]
       );
 
-      const mailOptions = {
-        from: process.env.EMAIL_USER,
-        to: email,
-        subject: 'Your 2FA Code',
-        text: `Your verification code is: ${code}. It expires in 10 minutes.`
-      };
-
-      await transporter.sendMail(mailOptions);
+      await sendMail(email, 'Your 2FA Code', `<p>Your verification code is: <strong>${code}</strong>. It expires in 10 minutes.</p>`);
 
       return res.json({
         success: true,
@@ -201,14 +183,7 @@ router.post("/forgot-password", async (req, res) => {
 
     const resetLink = `http://localhost:${process.env.PORT || 5000}/reset-password?token=${token}`;
 
-    const mailOptions = {
-      from: process.env.EMAIL_USER,
-      to: email,
-      subject: 'Password Reset',
-      text: `Click here to reset your password: ${resetLink}. This link expires in 1 hour.`
-    };
-
-    await transporter.sendMail(mailOptions);
+    await sendMail(email, 'Password Reset', `<p>Click <a href="${resetLink}">here</a> to reset your password. This link expires in 1 hour.</p>`);
 
     res.json({
       success: true,
