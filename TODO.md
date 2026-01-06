@@ -15,3 +15,9 @@
 - [x] Remove nodemailer from package.json
 - [x] Run npm install to update package-lock.json
 - [x] Add GET route for /reset-password to serve the reset form
+
+# TODO: Fix session issues on Railway deployment
+
+## Tasks
+- [x] Remove password from session user object to avoid serialization issues
+- [x] Improve session cookie settings for production (httpOnly, sameSite, maxAge)
