@@ -21,3 +21,4 @@
 ## Tasks
 - [x] Remove password from session user object to avoid serialization issues
 - [x] Improve session cookie settings for production (httpOnly, sameSite, maxAge)
+- [x] Fix destructuring conflict in session assignment

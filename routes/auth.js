@@ -93,7 +93,8 @@ router.post("/login", async (req, res) => {
 
     console.log(`✅ Login successful for: ${email}`);
 
-    const { password, ...userWithoutPassword } = user;
+    const userWithoutPassword = { ...user };
+    delete userWithoutPassword.password;
     req.session.user = userWithoutPassword;
     req.session.userId = user.id;
     req.session.userRole = user.role;
@@ -142,7 +143,8 @@ router.post("/verify-2fa", async (req, res) => {
     console.log(`✅ 2FA login successful for: ${email}`);
 
     // IMPORTANT: Set full user object for app.js middleware
-    const { password, ...userWithoutPassword } = user;
+    const userWithoutPassword = { ...user };
+    delete userWithoutPassword.password;
     req.session.user = userWithoutPassword;
     req.session.userId = user.id;
     req.session.userRole = user.role;
