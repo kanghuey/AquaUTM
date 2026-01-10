@@ -95,7 +95,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (confirm(`Are you sure you want to delete "${info.event.title}"?`)) {
                     fetch(`/api/events/${info.event.id}`, {
                         method: 'DELETE',
-                        headers: { 'Content-Type': 'application/json' }
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include'
                     })
                         .then(res => res.json())
                         .then(data => {
