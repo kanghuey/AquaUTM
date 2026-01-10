@@ -125,21 +125,21 @@ router.post("/forgot-password", async (req, res) => {
 /* ====== RESET PASSWORD ====== */
 router.post("/reset-password", async (req, res) => {
   const { token, password, confirmPassword } = req.body;
-  if (password !== confirmPassword) return res.status(400).send("Passwords do not match.");
+  if (password !== confirmPassword) return res.status(400).json({ success: false, message: "Passwords do not match." });
 
   try {
     const [rows] = await db.promise().query("SELECT * FROM password_resets WHERE token=? AND expires_at>NOW()", [token]);
-    if (!rows.length) return res.status(400).send("Invalid or expired token.");
+    if (!rows.length) return res.status(400).json({ success: false, message: "Invalid or expired token." });
 
     const hashed = await bcrypt.hash(password, 10);
     await db.promise().query("UPDATE users SET password=? WHERE id=?", [hashed, rows[0].user_id]);
     await db.promise().query("DELETE FROM password_resets WHERE id=?", [rows[0].id]);
 
-    res.sendFile(path.join(__dirname, "..", "public", "views", "guest", "reset-password", "reset-success.html"));
+    res.json({ success: true, message: "Password reset successful." });
 
   } catch (err) {
     console.error(err);
-    res.status(500).send("Server error.");
+    res.status(500).json({ success: false, message: "Server error." });
   }
 });
 
