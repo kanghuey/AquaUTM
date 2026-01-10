@@ -51,6 +51,7 @@
                         const response = await fetch('/verify-2fa', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
+                            credentials: 'include',
                             body: JSON.stringify(data)
                         });
 

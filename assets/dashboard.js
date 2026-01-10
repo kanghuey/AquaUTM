@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function loadUpcomingEvents() {
-    fetch('/api/dashboard/upcoming')
+    fetch('/api/dashboard/upcoming', { credentials: 'include' })
         .then(res => res.json())
         .then(events => {
             const container = document.getElementById('dashboard-events-list');
@@ -40,7 +40,7 @@ function loadUpcomingEvents() {
 }
 
 function loadLatestAnnouncement() {
-    fetch('/api/dashboard/announcement')
+    fetch('/api/dashboard/announcement', { credentials: 'include' })
         .then(res => res.json())
         .then(announcement => {
             const container = document.getElementById('dashboard-announcement-content');
@@ -66,7 +66,7 @@ function loadLatestAnnouncement() {
 }
 
 function loadUserInfo() {
-    fetch('/me')
+    fetch('/me', { credentials: 'include' })
         .then(res => {
             if (!res.ok) throw new Error("Not logged in");
             return res.json();
@@ -85,7 +85,7 @@ function loadUserInfo() {
 }
 
 function loadDashboardStats() {
-    fetch('/api/dashboard/stats')
+    fetch('/api/dashboard/stats', { credentials: 'include' })
         .then(res => res.json())
         .then(stats => {
             document.getElementById('stats-total-users').textContent = stats.totalUsers;
@@ -99,7 +99,7 @@ function loadDashboardStats() {
 }
 
 function loadUserActivityChart() {
-    fetch('/api/dashboard/user-activity')
+    fetch('/api/dashboard/user-activity', { credentials: 'include' })
         .then(res => res.json())
         .then(data => {
             const ctx = document.getElementById('user-activity-chart').getContext('2d');
@@ -134,7 +134,7 @@ function loadUserActivityChart() {
 }
 
 function loadRecentLogs() {
-    fetch('/api/dashboard/recent-logs')
+    fetch('/api/dashboard/recent-logs', { credentials: 'include' })
         .then(res => res.json())
         .then(logs => {
             const container = document.getElementById('recent-logs');
@@ -157,7 +157,7 @@ function loadRecentLogs() {
 }
 
 function showEventDetails(eventId) {
-    fetch(`/api/events/${eventId}`)
+    fetch(`/api/events/${eventId}`, { credentials: 'include' })
         .then(res => res.json())
         .then(event => {
             if (event.error) {
@@ -212,6 +212,7 @@ function handleCreateAthlete(event) {
         headers: {
             'Content-Type': 'application/json',
         },
+        credentials: 'include',
         body: JSON.stringify(data)
     })
     .then(res => res.json())
@@ -234,7 +235,7 @@ function handleCreateAthlete(event) {
 }
 
 function loadMembers() {
-    fetch('/api/admin/members')
+    fetch('/api/admin/members', { credentials: 'include' })
         .then(res => res.json())
         .then(members => {
             const tbody = document.getElementById('members-list');
@@ -344,6 +345,7 @@ function setupMemberActions() {
                 headers: {
                     'Content-Type': 'application/json',
                 },
+                credentials: 'include',
                 body: JSON.stringify({ role: newRole })
             })
             .then(res => res.json())
@@ -371,7 +373,8 @@ function setupMemberActions() {
 
             if (confirm(`Are you sure you want to delete ${userName}? This action cannot be undone.`)) {
                 fetch(`/api/admin/members/${userId}`, {
-                    method: 'DELETE'
+                    method: 'DELETE',
+                    credentials: 'include'
                 })
                 .then(res => res.json())
                 .then(result => {
