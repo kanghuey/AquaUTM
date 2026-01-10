@@ -46,7 +46,7 @@ if (process.env.REDIS_URL) {
    MIDDLEWARE
 ========================= */
 app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+app.use(express.urlencoded({ extended: true }));
 
 app.use(cors({
   origin: true,
