@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AquaUTM - Login/Sign Up</title>
     <link href="/assets/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Quick inline styles for spacing */
+        .form-group { margin-bottom: 1rem; }
+        #errorMsg { color: red; margin-bottom: 1rem; }
+        .toggle-password { cursor: pointer; margin-left: 0.5rem; }
+    </style>
 </head>
 
 <body class="body-a">
@@ -25,23 +32,27 @@
             <h2>Login</h2>
             <p>Welcome back.</p>
 
-            <form action="/login" method="post">
-                <label>Email <span class="required">*</span></label>
-                <input type="email" name="email" required>
+            <div id="errorMsg"></div>
 
-                <label>Password <span class="required">*</span></label>
-                <input type="password" name="password" required>
-                <br><br>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                    <span id="togglePassword" class="toggle-password"><i class="fa fa-eye"></i></span>
+                </div>
 
                 <button type="submit">Log In</button>
             </form>
 
             <div class="login-link">
-                <br><a href="/forgot-password">Forgot Password?</a>
-                <br>Don't have an account? <a href="/signup">Sign Up</a>
+                <a href="/forgot-password">Forgot Password?</a><br>
+                Don't have an account? <a href="/signup">Sign Up</a>
             </div>
-
-            
         </div>
     </main>
 
@@ -54,7 +65,10 @@
             </div>
 
             <div class="footer-map">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31906.720104878943!2d103.62552318540371!3d1.5597565984809045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da710019807d99%3A0xa6d37b19c36645c6!2sKolam%20Renang%20UTM!5e0!3m2!1sen!2smy!4v1761761713890!5m2!1sen!2smy" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31906.720104878943!2d103.62552318540371!3d1.5597565984809045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da710019807d99%3A0xa6d37b19c36645c6!2sKolam%20Renang%20UTM!5e0!3m2!1sen!2smy!4v1761761713890!5m2!1sen!2smy"
+                    width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
 
@@ -72,8 +86,48 @@
         </div>
     </footer>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        // Toggle password visibility
+        const toggle = document.getElementById('togglePassword');
+        const passwordField = document.getElementById('password');
 
+        toggle.addEventListener('click', () => {
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            toggle.innerHTML = type === 'password' ? '<i class="fa fa-eye"></i>' : '<i class="fa fa-eye-slash"></i>';
+        });
+
+        // Login form
+        const form = document.getElementById('loginForm');
+        const errorMsg = document.getElementById('errorMsg');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMsg.textContent = "";
+
+            const data = Object.fromEntries(new FormData(form).entries());
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(data)
+                });
+
+                const result = await res.json();
+
+                if (result.success) {
+                    window.location.href = result.redirectUrl;
+                } else {
+                    errorMsg.textContent = result.message || "Login failed. Please try again.";
+                }
+            } catch (err) {
+                console.error(err);
+                errorMsg.textContent = "An error occurred. Please try again.";
+            }
+        });
+    </script>
 </body>
 
 </html>

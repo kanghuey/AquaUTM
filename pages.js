@@ -3,7 +3,28 @@ const path = require("path");
 
 const router = express.Router();
 
-// Home routes
+/* =========================
+   AUTH MIDDLEWARE
+========================= */
+function isAuthenticated(req, res, next) {
+  if (req.session && req.session.user) {
+    return next();
+  }
+  return res.redirect("/login");
+}
+
+function authorizeRole(role) {
+  return (req, res, next) => {
+    if (req.session.user.role === role) {
+      return next();
+    }
+    return res.redirect("/login");
+  };
+}
+
+/* =========================
+   PUBLIC ROUTES
+========================= */
 router.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "..", "public", "views", "guest", "main", "index.html"));
 });
@@ -32,17 +53,34 @@ router.get("/verify-2fa", (req, res) => {
   res.sendFile(path.join(__dirname, "..", "public", "views", "guest", "verify-2fa", "verify-2fa.html"));
 });
 
-// Dashboard routes
-router.get("/admin-dashboard", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "views", "admin", "admin-dashboard.html"));
-});
+/* =========================
+   PROTECTED DASHBOARDS
+========================= */
+router.get(
+  "/admin-dashboard",
+  isAuthenticated,
+  authorizeRole("admin"),
+  (req, res) => {
+    res.sendFile(path.join(__dirname, "..", "public", "views", "admin", "admin-dashboard.html"));
+  }
+);
 
-router.get("/athlete-dashboard", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "views", "athlete", "athlete-dashboard.html"));
-});
+router.get(
+  "/athlete-dashboard",
+  isAuthenticated,
+  authorizeRole("athlete"),
+  (req, res) => {
+    res.sendFile(path.join(__dirname, "..", "public", "views", "athlete", "athlete-dashboard.html"));
+  }
+);
 
-router.get("/member-dashboard", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "views", "member", "member-dashboard.html"));
-});
+router.get(
+  "/member-dashboard",
+  isAuthenticated,
+  authorizeRole("member"),
+  (req, res) => {
+    res.sendFile(path.join(__dirname, "..", "public", "views", "member", "member-dashboard.html"));
+  }
+);
 
 module.exports = router;
