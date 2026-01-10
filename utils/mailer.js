@@ -1,18 +1,16 @@
+// utils/mailer.js
 const sgMail = require('@sendgrid/mail');
 
-// Hardcode your SendGrid API key and sender email here
-const SENDGRID_API_KEY = 'SG.f1KPFOznSpGW0B3GN0XtXw.J207fVjx0uVwcXgTHdzxOxXtTTskq5c7WXB3KnSWexoE';
-const EMAIL_USER = 'firdausshahrunnahar@gmail.com'; // must be a verified sender in SendGrid
-
-sgMail.setApiKey(SENDGRID_API_KEY);
+// Hardcode your SendGrid API key here
+sgMail.setApiKey('YOUR_SENDGRID_API_KEY'); // <-- replace with your key
 
 async function sendMail(to, subject, htmlContent, textContent) {
   const msg = {
     to,
-    from: EMAIL_USER,
+    from: 'firdausshahrunnahar@gmail.com', // verified sender
     subject,
     html: htmlContent,
-    text: textContent || htmlContent.replace(/<[^>]+>/g, ''), // fallback plain text
+    text: textContent || htmlContent.replace(/<[^>]+>/g, '')
   };
 
   try {
