@@ -30,3 +30,8 @@
 - [x] Create routes/admin.js with endpoints for managing members, creating athletes
 - [x] Mount the new routes in app.js with /api/dashboard and /api/admin prefixes
 - [x] Fix bcrypt import to use bcryptjs
+
+# TODO: Add time table view to athlete dashboard schedule
+
+## Tasks
+- [x] Add timeGridWeek view to FullCalendar in calendar.js for weekly time grid display
