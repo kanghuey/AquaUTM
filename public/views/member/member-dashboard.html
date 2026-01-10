@@ -60,11 +60,30 @@
                 </li>
             </ul>
         </nav>
+        <script>
+            document.getElementById('logoutBtn').addEventListener('click', async () => {
+                try {
+                    const response = await fetch('/logout', {
+                        method: 'POST',
+                        credentials: 'include' // ensures session cookie is sent
+                    });
+    
+                    if (response.ok) {
+                        window.location.href = '/login'; // redirect after logout
+                    } else {
+                        alert("Logout failed. Please try again.");
+                    }
+                } catch (err) {
+                    console.error("Logout error:", err);
+                    alert("An error occurred while logging out.");
+                }
+            });
+        </script>
     </aside>
 
     <main class="main-content">
         <section class="section active" id="dashboard">
-            <h1>Welcome to AquaUTM, <span id="dynamic-user-name">User</span>!</h1>
+            <h1>Welcome to AquaUTM, <span id="dynamic-user-name">Member</span>!</h1>
             <p class="dashboard-subtitle">Your personalized space for club announcements and schedules.</p><br>
             <div class="card-grid">
                 <div class="card">
