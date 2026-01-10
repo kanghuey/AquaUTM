@@ -22,3 +22,11 @@
 - [x] Remove password from session user object to avoid serialization issues
 - [x] Improve session cookie settings for production (httpOnly, sameSite, maxAge)
 - [x] Fix destructuring conflict in session assignment
+
+# TODO: Implement missing dashboard and admin API routes
+
+## Tasks
+- [x] Create routes/dashboard.js with endpoints for upcoming events, announcements, stats, user activity, recent logs
+- [x] Create routes/admin.js with endpoints for managing members, creating athletes
+- [x] Mount the new routes in app.js with /api/dashboard and /api/admin prefixes
+- [x] Fix bcrypt import to use bcryptjs
