@@ -146,6 +146,40 @@ app.get('/api/events', isAuthenticated, async (req, res) => {
   res.json(results);
 });
 
+// Get single event
+app.get('/api/events/:id', isAuthenticated, async (req, res) => {
+  const eventId = req.params.id;
+  const userRole = req.session.user.role;
+
+  try {
+    const [results] = await db.promise().query(`
+      SELECT id, title, DATE_FORMAT(start_date, '%Y-%m-%dT%H:%i:%s') AS start, DATE_FORMAT(end_date, '%Y-%m-%dT%H:%i:%s') AS end,
+             target_role AS role, type, instructor, location, description
+      FROM schedules
+      WHERE id = ? AND (target_role = ? OR target_role = 'all')
+    `, [eventId, userRole]);
+
+    if (results.length === 0) {
+      return res.status(404).json({ error: 'Event not found or access denied' });
+    }
+
+    const event = results[0];
+    if (event.type === 'class') {
+      event.extendedProps = {
+        type: event.type,
+        instructor: event.instructor,
+        location: event.location,
+        description: event.description
+      };
+    }
+
+    res.json(event);
+  } catch (err) {
+    console.error('Error fetching event:', err);
+    res.status(500).json({ error: 'Failed to load event' });
+  }
+});
+
 // Create event
 app.post('/api/events', isAuthenticated, isAdmin, async (req, res) => {
   const { title, start_date, end_date, event_role, type, instructor, location, description } = req.body;

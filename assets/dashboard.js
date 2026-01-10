@@ -21,7 +21,7 @@ function loadUpcomingEvents() {
             let html = '<ul style="list-style: none; padding: 0;">';
             events.forEach(event => {
                 const dateOptions = { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
-                const dateStr = new Date(event.start_date).toLocaleDateString('en-US', dateOptions);
+                const dateStr = new Date(event.start).toLocaleDateString('en-US', dateOptions);
 
                 html += `
                     <li style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; cursor: pointer;" onclick="showEventDetails(${event.id})">
