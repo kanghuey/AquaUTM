@@ -110,7 +110,8 @@ router.post("/forgot-password", async (req, res) => {
 
     await db.promise().query("INSERT INTO password_resets (user_id, email, token, expires_at) VALUES (?, ?, ?, ?)", [users[0].id, email, token, expiresAt]);
 
-    const resetLink = `http://localhost:5000/reset-password?token=${token}`;
+    const baseUrl = "https://aqua-utm-production.up.railway.app";
+    const resetLink = `${baseUrl}/reset-password?token=${token}`;
     await sendMail(email, "Password Reset", `<p>Reset your password <a href="${resetLink}">here</a>. Link expires in 1 hour.</p>`);
 
     res.json({ success: true, message: "If account exists, reset link sent." });
