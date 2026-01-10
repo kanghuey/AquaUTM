@@ -128,13 +128,13 @@ app.get('/api/events', isAuthenticated, async (req, res) => {
 
   if (userRole === 'admin') {
     query = `
-      SELECT id, title, start_date AS start, end_date AS end,
+      SELECT id, title, DATE_FORMAT(start_date, '%Y-%m-%dT%H:%i:%s') AS start, DATE_FORMAT(end_date, '%Y-%m-%dT%H:%i:%s') AS end,
       target_role AS role, type, instructor, location, description
       FROM schedules
     `;
   } else {
     query = `
-      SELECT id, title, start_date AS start, end_date AS end,
+      SELECT id, title, DATE_FORMAT(start_date, '%Y-%m-%dT%H:%i:%s') AS start, DATE_FORMAT(end_date, '%Y-%m-%dT%H:%i:%s') AS end,
       target_role AS role, type, instructor, location, description
       FROM schedules
       WHERE target_role = ? OR target_role = 'all'
