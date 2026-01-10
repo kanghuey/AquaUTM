@@ -87,6 +87,13 @@ function isAuthenticated(req, res, next) {
   return res.status(401).json({ error: 'Please log in' });
 }
 
+function isAdmin(req, res, next) {
+  if (req.session.user && req.session.user.role === "admin") {
+    return next();
+  }
+  return res.status(403).json({ error: "Admin access required" });
+}
+
 /* =========================
    ROUTES
 ========================= */
@@ -137,6 +144,90 @@ app.get('/api/events', isAuthenticated, async (req, res) => {
 
   const [results] = await db.promise().query(query, params);
   res.json(results);
+});
+
+// Create event
+app.post('/api/events', isAuthenticated, isAdmin, async (req, res) => {
+  const { title, start_date, end_date, event_role, type, instructor, location, description } = req.body;
+
+  if (!title || !start_date || !event_role) {
+    return res.status(400).json({ success: false, message: 'Title, start date, and target role are required.' });
+  }
+
+  if (!['all', 'member', 'athlete'].includes(event_role)) {
+    return res.status(400).json({ success: false, message: 'Invalid target role.' });
+  }
+
+  if (type && !['event', 'class'].includes(type)) {
+    return res.status(400).json({ success: false, message: 'Invalid event type.' });
+  }
+
+  try {
+    const query = `
+      INSERT INTO schedules (title, start_date, end_date, target_role, type, instructor, location, description)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `;
+    const params = [title, start_date, end_date || null, event_role, type || 'event', instructor || null, location || null, description || null];
+
+    await db.promise().query(query, params);
+    res.json({ success: true });
+  } catch (err) {
+    console.error('Error creating event:', err);
+    res.status(500).json({ success: false, message: 'Failed to create event.' });
+  }
+});
+
+// Update event
+app.put('/api/events/:id', isAuthenticated, isAdmin, async (req, res) => {
+  const eventId = req.params.id;
+  const { title, start_date, end_date, event_role, type, instructor, location, description } = req.body;
+
+  if (!title || !start_date || !event_role) {
+    return res.status(400).json({ success: false, message: 'Title, start date, and target role are required.' });
+  }
+
+  if (!['all', 'member', 'athlete'].includes(event_role)) {
+    return res.status(400).json({ success: false, message: 'Invalid target role.' });
+  }
+
+  if (type && !['event', 'class'].includes(type)) {
+    return res.status(400).json({ success: false, message: 'Invalid event type.' });
+  }
+
+  try {
+    const query = `
+      UPDATE schedules
+      SET title = ?, start_date = ?, end_date = ?, target_role = ?, type = ?, instructor = ?, location = ?, description = ?
+      WHERE id = ?
+    `;
+    const params = [title, start_date, end_date || null, event_role, type || 'event', instructor || null, location || null, description || null, eventId];
+
+    const [result] = await db.promise().query(query, params);
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ success: false, message: 'Event not found.' });
+    }
+    res.json({ success: true });
+  } catch (err) {
+    console.error('Error updating event:', err);
+    res.status(500).json({ success: false, message: 'Failed to update event.' });
+  }
+});
+
+// Delete event
+app.delete('/api/events/:id', isAuthenticated, isAdmin, async (req, res) => {
+  const eventId = req.params.id;
+
+  try {
+    const query = 'DELETE FROM schedules WHERE id = ?';
+    const [result] = await db.promise().query(query, [eventId]);
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ success: false, message: 'Event not found.' });
+    }
+    res.json({ success: true });
+  } catch (err) {
+    console.error('Error deleting event:', err);
+    res.status(500).json({ success: false, message: 'Failed to delete event.' });
+  }
 });
 
 /* =========================
