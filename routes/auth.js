@@ -206,7 +206,7 @@ router.post("/forgot-password", async (req, res) => {
       [rows[0].id, email, token, expiresAt]
     );
 
-    const baseUrl = process.env.BASE_URL || "http://localhost:5000";
+    const baseUrl = process.env.BASE_URL || "https://aqua-utm-production.up.railway.app";
     const resetLink = `${baseUrl}/reset-password?token=${token}`;
 
     await sendMail(
