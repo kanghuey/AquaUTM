@@ -394,11 +394,61 @@ function setupMemberActions() {
     });
 }
 
+// Handle feedback form submission
+function handleFeedbackSubmit(event) {
+    event.preventDefault();
+
+    const formData = new FormData(event.target);
+    const data = Object.fromEntries(formData);
+
+    const submitBtn = event.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.disabled = true;
+
+    fetch('/api/feedback/submit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(result => {
+        const messageEl = document.getElementById('feedback-message');
+        if (result.success) {
+            messageEl.style.color = 'green';
+            messageEl.textContent = result.message || 'Feedback submitted successfully!';
+            event.target.reset(); // Clear the form
+        } else {
+            messageEl.style.color = 'red';
+            messageEl.textContent = result.error || 'Error submitting feedback.';
+        }
+    })
+    .catch(err => {
+        console.error("Error submitting feedback:", err);
+        const messageEl = document.getElementById('feedback-message');
+        messageEl.style.color = 'red';
+        messageEl.textContent = 'Error submitting feedback. Please try again.';
+    })
+    .finally(() => {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    });
+}
+
 // Add event listener for the create athlete form
 document.addEventListener("DOMContentLoaded", () => {
     const createAthleteForm = document.getElementById('create-athlete-form');
     if (createAthleteForm) {
         createAthleteForm.addEventListener('submit', handleCreateAthlete);
+    }
+
+    // Handle feedback form
+    const feedbackForm = document.getElementById('feedback-form');
+    if (feedbackForm) {
+        feedbackForm.addEventListener('submit', handleFeedbackSubmit);
     }
 
     // Load members when members section becomes active

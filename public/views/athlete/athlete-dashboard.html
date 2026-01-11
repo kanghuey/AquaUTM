@@ -46,6 +46,12 @@
                         <span class="menu-label">Tournaments</span>
                     </a>
                 </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link" data-section="feedback">
+                        <span class="menu-icon material-symbols-rounded">reviews</span>
+                        <span class="menu-label">Feedback</span>
+                    </a>
+                </li>
             </ul>
 
             <ul class="menu-list secondary-menu">
@@ -186,6 +192,21 @@
                 <ul id="my-history-list" class="recent-list">
                     <li>Loading history...</li>
                 </ul>
+            </div>
+        </section>
+
+        <section class="section" id="feedback">
+            <h1>Feedback</h1>
+            <p class="dashboard-subtitle">Share your thoughts and suggestions with us.</p><br>
+
+            <div class="card">
+                <h3>Submit Feedback</h3>
+                <form id="feedback-form">
+                    <label>Message<span class="required">*</span></label>
+                    <textarea class="form-control" name="message" rows="5" placeholder="Enter your feedback here..." required></textarea>
+                    <button type="submit">Submit Feedback</button>
+                </form>
+                <p id="feedback-message" class="status-msg"></p>
             </div>
         </section>
 
