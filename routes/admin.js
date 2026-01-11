@@ -110,4 +110,37 @@ router.post("/create-athlete", isAdmin, async (req, res) => {
   }
 });
 
+// Get all feedback
+router.get("/feedback", isAdmin, async (req, res) => {
+  try {
+    const [feedback] = await db.promise().query(`
+      SELECT f.id, f.message, f.created_at,
+             CONCAT(u.first_name, ' ', u.last_name) as user_name,
+             u.role,
+             DATE_FORMAT(f.created_at, '%Y-%m-%d %H:%i') as date
+      FROM feedback f
+      JOIN users u ON f.user_id = u.id
+      ORDER BY f.created_at DESC
+    `);
+
+    res.json(feedback);
+  } catch (err) {
+    console.error("Error fetching feedback:", err);
+    res.status(500).json({ error: "Failed to load feedback" });
+  }
+});
+
+// Delete feedback
+router.delete("/feedback/:id", isAdmin, async (req, res) => {
+  const feedbackId = req.params.id;
+
+  try {
+    await db.promise().query("DELETE FROM feedback WHERE id = ?", [feedbackId]);
+    res.json({ success: true });
+  } catch (err) {
+    console.error("Error deleting feedback:", err);
+    res.status(500).json({ error: "Failed to delete feedback" });
+  }
+});
+
 module.exports = router;

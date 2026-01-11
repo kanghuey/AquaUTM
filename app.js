@@ -105,6 +105,7 @@ const tournamentRoutes = require("./routes/tournaments");
 const chatbotRoutes = require("./routes/chatbot");
 const dashboardRoutes = require("./routes/dashboard");
 const adminRoutes = require("./routes/admin");
+const feedbackRoutes = require("./routes/feedback");
 
 /* ----- PUBLIC / AUTH ----- */
 app.use("/", pagesRouter);
@@ -117,6 +118,7 @@ app.use("/api/chatbot", chatbotRoutes);
 app.use("/api/tournaments", tournamentRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/feedback", feedbackRoutes);
 
 /* =========================
    EVENTS
