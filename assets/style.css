@@ -174,7 +174,7 @@ p {
 }
 
 .sidebar-menu {
-    flex: 1;               
+    flex: 1;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
@@ -185,6 +185,7 @@ p {
 .sidebar-menu::-webkit-scrollbar {
     width: 4px;
 }
+
 .sidebar-menu::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.2);
     border-radius: 4px;
@@ -234,9 +235,9 @@ p {
 
 .sidebar-menu .secondary-menu {
     position: static;
-    
-    margin-top: auto; 
-    
+
+    margin-top: auto;
+
     width: 100%;
     box-sizing: border-box;
     padding-top: 20px;
@@ -1105,7 +1106,7 @@ input:checked+.slider:before {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     position: relative;
     animation: slideUp 0.3s ease;
-    margin: 0; 
+    margin: 0;
 }
 
 .modal .modal-content {
@@ -1151,6 +1152,46 @@ input:checked+.slider:before {
     display: flex;
     gap: 10px;
     margin-top: 20px;
+}
+
+.password-strength-container {
+    height: 5px;
+    width: 100%;
+    background-color: #ddd;
+    margin-top: 5px;
+    border-radius: 5px;
+}
+
+#strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease-in-out;
+    border-radius: 5px;
+}
+
+#strength-text {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.weak {
+    background-color: #ff4d4d;
+    width: 25% !important;
+}
+
+.fair {
+    background-color: #ffa500;
+    width: 50% !important;
+}
+
+.good {
+    background-color: #2ecc71;
+    width: 75% !important;
+}
+
+.strong {
+    background-color: #008000;
+    width: 100% !important;
 }
 
 #chatbot-widget {
@@ -1535,12 +1576,14 @@ input:checked+.slider:before {
 }
 
 @keyframes typing {
+
     0%,
     80%,
     100% {
         transform: translateY(0);
         opacity: 0.4;
     }
+
     40% {
         transform: translateY(-6px);
         opacity: 1;
@@ -1552,6 +1595,7 @@ input:checked+.slider:before {
         transform: translateY(20px);
         opacity: 0;
     }
+
     to {
         transform: translateY(0);
         opacity: 1;
@@ -1563,6 +1607,7 @@ input:checked+.slider:before {
         opacity: 0;
         transform: translateY(10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);

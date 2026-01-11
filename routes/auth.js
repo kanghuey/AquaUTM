@@ -4,6 +4,7 @@ const crypto = require("crypto");
 const path = require("path");
 const db = require("../db");
 const { sendMail } = require("../utils/mailer");
+const { isStrongPassword } = require("../utils/validate");
 
 const router = express.Router();
 
@@ -14,6 +15,13 @@ router.post("/signup", async (req, res) => {
     return res.status(400).json({ success: false, message: "All fields required." });
   }
   if (password !== confirmPassword) return res.status(400).json({ success: false, message: "Passwords do not match." });
+
+  if (!isStrongPassword(password)) {
+    return res.status(400).json({ 
+        success: false, 
+        message: "Password must be at least 8 characters and include uppercase, lowercase, numbers, and symbols." 
+    });
+  }
 
   try {
     const [existing] = await db.promise().query("SELECT id FROM users WHERE email = ?", [email]);
@@ -126,6 +134,10 @@ router.post("/forgot-password", async (req, res) => {
 router.post("/reset-password", async (req, res) => {
   const { token, password, confirmPassword } = req.body;
   if (password !== confirmPassword) return res.status(400).json({ success: false, message: "Passwords do not match." });
+
+  if (!isStrongPassword(password)) {
+    return res.status(400).json({ success: false, message: "New password is too weak." });
+  }
 
   try {
     const [rows] = await db.promise().query("SELECT * FROM password_resets WHERE token=? AND expires_at>NOW()", [token]);

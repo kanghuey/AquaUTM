@@ -5,6 +5,7 @@ const bcrypt = require("bcryptjs");
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
+const { isStrongPassword } = require("../utils/validate");
 
 // Configure multer for profile picture uploads
 const storage = multer.diskStorage({
@@ -111,6 +112,10 @@ router.put("/password", async (req, res) => {
 
     if (rows.length === 0) {
       return res.status(404).json({ error: "User not found" });
+    }
+
+    if (!isStrongPassword(new_password)) {
+      return res.status(400).json({ error: "New password does not meet strength requirements." });
     }
 
     const isValid = await bcrypt.compare(current_password, rows[0].password);
